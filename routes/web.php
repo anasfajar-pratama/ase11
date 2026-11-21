@@ -1,15 +1,16 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DosenController;
 use App\Http\Controllers\JadwalKuliahController;
 use App\Http\Controllers\KelasController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MataKuliahController;
+use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\RuanganController;
 use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
@@ -24,6 +25,20 @@ Route::get('/', function () {
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
+
+    /*
+    |----------------------------------------------------------------------
+    | Registrasi mahasiswa baru: 4 langkah, data sementara di session.
+    |----------------------------------------------------------------------
+    */
+    Route::get('/registrasi', [PendaftaranController::class, 'start'])->name('registrasi.start');
+    Route::get('/registrasi/step/{step}', [PendaftaranController::class, 'show'])
+        ->whereNumber('step')
+        ->name('registrasi.step');
+    Route::post('/registrasi/step/{step}', [PendaftaranController::class, 'store'])
+        ->whereNumber('step')
+        ->name('registrasi.store');
+    Route::get('/registrasi/sukses', [PendaftaranController::class, 'success'])->name('registrasi.sukses');
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])
