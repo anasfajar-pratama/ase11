@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DosenController;
 use App\Http\Controllers\JadwalKuliahController;
 use App\Http\Controllers\KelasController;
+use App\Http\Controllers\KrsController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MataKuliahController;
 use App\Http\Controllers\PendaftaranController;
@@ -86,6 +87,20 @@ Route::middleware('auth')->group(function () {
     Route::middleware('permission:menu-jadwal-kuliah')->group(function () {
         Route::resource('jadwal-kuliah', JadwalKuliahController::class)->except(['index', 'show'])->middleware('role:admin');
         Route::resource('jadwal-kuliah', JadwalKuliahController::class)->only(['index', 'show']);
+    });
+
+    /*
+    |----------------------------------------------------------------------
+    | KRS: keranjang sementara di session, lalu disimpan ke database.
+    | Pemilik KRS adalah user yang login, jadi tidak perlu role admin.
+    |----------------------------------------------------------------------
+    */
+    Route::middleware('permission:menu-krs')->group(function () {
+        Route::get('krs', [KrsController::class, 'index'])->name('krs.index');
+        Route::post('krs', [KrsController::class, 'store'])->name('krs.store');
+        Route::delete('krs', [KrsController::class, 'clear'])->name('krs.clear');
+        Route::post('krs/{mataKuliah}', [KrsController::class, 'add'])->name('krs.add');
+        Route::delete('krs/{mataKuliah}', [KrsController::class, 'remove'])->name('krs.remove');
     });
 
     /*

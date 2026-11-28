@@ -24,6 +24,7 @@ class RolePermissionSeeder extends Seeder
         $menuPermissions = [
             'menu-mahasiswa', 'menu-dosen', 'menu-mata-kuliah',
             'menu-ruangan', 'menu-kelas', 'menu-jadwal-kuliah',
+            'menu-krs',
         ];
 
         foreach (array_merge($permissions, $menuPermissions) as $permission) {
@@ -35,9 +36,9 @@ class RolePermissionSeeder extends Seeder
         $roleAdmin = Role::firstOrCreate(['name' => 'admin']);
         $roleAdmin->syncPermissions(array_merge($permissions, $menuPermissions));
 
-        // Role mahasiswa: read-only + hanya menu Jadwal Kuliah (contoh, bisa diubah dari UI RBAC Control).
+        // Role mahasiswa: read-only + menu Jadwal Kuliah & KRS (bisa diubah dari UI RBAC Control).
         $roleMahasiswa = Role::firstOrCreate(['name' => 'mahasiswa']);
-        $roleMahasiswa->syncPermissions(['lihat-data', 'menu-jadwal-kuliah']);
+        $roleMahasiswa->syncPermissions(['lihat-data', 'menu-jadwal-kuliah', 'menu-krs']);
 
         // 3. Buat user default (password otomatis di-hash oleh cast 'hashed' pada model User).
         $admin = User::firstOrCreate(

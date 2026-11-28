@@ -233,3 +233,95 @@ php artisan test
 | 7 | `php artisan route:list --path=mahasiswa -v` | Verifikasi route & middleware |
 | 8 | `php artisan serve --host=127.0.0.1 --port=8000` | Jalankan server untuk pengujian |
 | 9 | `php artisan test` | Test regresi |
+
+---
+
+# Catatan Perintah — Fitur KRS Sementara (Session) (Pertemuan 10)
+
+Dokumen ini juga mencatat perintah untuk menambahkan **KRS berbasis session**
+(keranjang mata kuliah sementara, lalu disimpan ke database).
+
+> Tanggal: 21 November 2026 · Branch: `pertemuan9`
+
+## Urutan Perintah
+
+### 1. Buat model + migration KRS
+
+```bash
+php artisan make:model Krs -m
+```
+
+- Membuat `app/Models/Krs.php` dan `database/migrations/2026_11_21_014121_create_krs_table.php`.
+- Tabel `krs` menyimpan hasil simpan: `user_id`, `mata_kuliah_id`, `tahun_akademik`, `semester`, plus unique gabungan `krs_unik`.
+
+### 2. Buat controller, seeder, dan test
+
+```bash
+php artisan make:controller KrsController
+php artisan make:seeder MataKuliahSeeder
+php artisan make:test KrsTest
+```
+
+- `KrsController` → 5 aksi: `index`, `add`, `remove`, `clear`, `store`.
+- `MataKuliahSeeder` → data mata kuliah demo (13 mata kuliah).
+- `KrsTest` → 9 feature test untuk session, batas SKS, dan penyimpanan.
+
+### 3. Jalankan migration
+
+```bash
+php artisan migrate
+```
+
+- Membuat tabel `krs` di database `db_ase11`.
+
+### 4. Jalankan seeder
+
+```bash
+php artisan db:seed --class=MataKuliahSeeder
+php artisan db:seed --class=RolePermissionSeeder
+```
+
+- `MataKuliahSeeder` → membuat 13 mata kuliah (aman dijalankan ulang karena `firstOrCreate`).
+- `RolePermissionSeeder` → menambah permission `menu-krs` dan memberikannya ke role admin & mahasiswa.
+
+### 5. Verifikasi route
+
+```bash
+php artisan route:list --path=krs -v
+```
+
+- Memastikan 5 route KRS memakai `web` + `auth` + `permission:menu-krs`.
+
+### 6. Jalankan server development
+
+```bash
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+- Menjalankan aplikasi untuk pengujian manual dan pengambilan screenshot.
+
+### 7. Jalankan test
+
+```bash
+php artisan test --filter=KrsTest
+php artisan test
+```
+
+- `KrsTest` memverifikasi alur session + penyimpanan (9 test).
+- `php artisan test` memastikan seluruh fitur lama tetap lulus (18 test).
+
+## Ringkasan Perintah KRS
+
+| No | Perintah | Fungsi |
+|----|----------|--------|
+| 1 | `php artisan make:model Krs -m` | Buat model + migration `krs` |
+| 2 | `php artisan make:controller KrsController` | Buat controller KRS |
+| 3 | `php artisan make:seeder MataKuliahSeeder` | Buat seeder mata kuliah |
+| 4 | `php artisan make:test KrsTest` | Buat feature test KRS |
+| 5 | `php artisan migrate` | Jalankan migration `krs` |
+| 6 | `php artisan db:seed --class=MataKuliahSeeder` | Seed data mata kuliah |
+| 7 | `php artisan db:seed --class=RolePermissionSeeder` | Seed permission `menu-krs` |
+| 8 | `php artisan route:list --path=krs -v` | Verifikasi route & middleware |
+| 9 | `php artisan serve --host=127.0.0.1 --port=8000` | Jalankan server untuk pengujian |
+| 10 | `php artisan test --filter=KrsTest` | Test fitur KRS |
+| 11 | `php artisan test` | Test regresi seluruh fitur |
