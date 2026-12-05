@@ -20,6 +20,8 @@
     @role('admin')
         <p>
             <a href="{{ route('mahasiswa.create') }}" class="btn">Tambah Mahasiswa</a>
+            <a href="{{ route('mahasiswa.export-pdf') }}" class="btn">Export PDF</a>
+            <a href="{{ route('mahasiswa.export-excel') }}" class="btn">Export Excel</a>
         </p>
     @endrole
 
@@ -56,6 +58,8 @@
                     <td>{{ $mhs->kelas->nama_kelas ?? '-' }}</td>
                     <td>
                         @role('admin')
+                            <a href="{{ route('mahasiswa.kartu', $mhs) }}" class="btn">Kartu</a>
+                            <a href="{{ route('mahasiswa.jadwal', $mhs) }}" class="btn">Jadwal</a>
                             <a href="{{ route('mahasiswa.edit', $mhs->id) }}" class="btn">Ubah</a>
 
                             <form

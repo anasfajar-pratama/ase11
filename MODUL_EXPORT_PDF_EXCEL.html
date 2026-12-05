@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modul Pembelajaran - Export PDF &amp; Excel Laravel</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background-color: #f6f8fa;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #24292f;
+  }
+  .container {
+    max-width: 1040px;
+    margin: 32px auto;
+    padding: 40px 48px;
+    background: #fff;
+    border: 1px solid #e1e4e8;
+    border-radius: 8px;
+  }
+  h1 {
+    font-size: 30px;
+    line-height: 1.3;
+    border-bottom: 2px solid #e1e4e8;
+    padding-bottom: 12px;
+    margin-top: 0;
+  }
+  h2 {
+    font-size: 23px;
+    border-bottom: 1px solid #e1e4e8;
+    padding-bottom: 8px;
+    margin-top: 40px;
+  }
+  h3 { font-size: 18px; margin-top: 28px; }
+  h4 { font-size: 16px; margin-top: 22px; }
+  .meta { color: #57606a; font-size: 14px; margin: 4px 0; }
+  a { color: #0366d6; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    background: #f0f1f3;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 13px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+  }
+  pre {
+    background: #f6f8fa;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    tab-size: 4;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+  }
+  pre code {
+    background: none;
+    padding: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    white-space: pre;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 18px 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid #dfe2e5;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f6f8fa; font-weight: 600; }
+  tr:nth-child(even) td { background: #fbfcfd; }
+  ol.toc { columns: 2; column-gap: 40px; margin: 12px 0 0; padding-left: 22px; }
+  ol.toc li { break-inside: avoid; margin-bottom: 6px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #fff;
+    vertical-align: middle;
+  }
+  .badge-new { background: #2da44e; }
+  .badge-updated { background: #ff9800; }
+  .note {
+    background: #fff8c5;
+    border: 1px solid #d4a72c66;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 16px 0;
+  }
+  .danger {
+    background: #ffecec;
+    border: 1px solid #d1242f55;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 16px 0;
+  }
+  .step {
+    border-left: 3px solid #0366d6;
+    padding-left: 16px;
+    margin: 22px 0;
+  }
+  .file {
+    font-size: 13px;
+    color: #57606a;
+    margin: 6px 0 10px;
+  }
+  .flow {
+    background: #f6f8fa;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  footer {
+    margin-top: 44px;
+    padding-top: 16px;
+    border-top: 1px solid #e1e4e8;
+    color: #57606a;
+    font-size: 13px;
+  }
+  @media (max-width: 760px) {
+    .container { margin: 0; padding: 22px 18px; border: none; border-radius: 0; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 20px; }
+    ol.toc { columns: 1; }
+    th, td { padding: 6px 8px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .container { border: none; margin: 0; padding: 0; }
+    pre { white-space: pre-wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Modul Pembelajaran: Export PDF &amp; Excel Laravel</h1>
+<p class="meta"><strong>Project:</strong> <code>belajar-laravel</code> &mdash; Sistem Informasi Akademik</p>
+<p class="meta"><strong>Stack:</strong> Laravel 12.69.1 &middot; PHP 8.2.12 &middot; MySQL <code>db_ase11</code> &middot; Dompdf 3.1.2 &middot; Laravel Excel 3.1.70</p>
+<p class="meta"><strong>Branch:</strong> <code>pertemuan11</code> &middot; <strong>Tanggal:</strong> 28 November 2026</p>
+<p class="meta"><strong>Deliverable:</strong> 4 dokumen cetak, 7 route, 6 file baru, 10 file dimodifikasi, 10 feature test, modul HTML mandiri</p>
+
+<div class="note">
+<strong>Inti modul:</strong> membuat empat dokumen siap cetak &mdash; <strong>KRS</strong>, <strong>data semua mahasiswa</strong>,
+<strong>kartu mahasiswa</strong>, dan <strong>mahasiswa + jadwal kuliah</strong> &mdash; dalam format PDF, plus
+<strong>Excel</strong> untuk data mahasiswa dan jadwal kuliah. Pola yang dipakai dibuat reusable: satu class
+exporter Excel, satu template PDF tabel, lalu view khusus untuk dokumen yang butuh layout berbeda.
+</div>
+
+<div class="note">
+<strong>Catatan:</strong> semua kode di modul ini <strong>tidak dapat disalin</strong> (seleksi teks pada blok kode
+dinonaktifkan) dan <strong>klik kanan dinonaktifkan</strong>. Tujuannya agar modul dibaca dan dipahami, bukan
+sekadar disalin-tempel.
+</div>
+
+<h2 id="daftar-isi">Daftar Isi</h2>
+<ol class="toc">
+  <li><a href="#pendahuluan">Pendahuluan</a></li>
+  <li><a href="#konsep">Konsep Singkat PDF &amp; Excel</a></li>
+  <li><a href="#rancangan">Rancangan Fitur</a></li>
+  <li><a href="#perintah">Perintah yang Dijalankan</a></li>
+  <li><a href="#langkah">Langkah Implementasi</a></li>
+  <li><a href="#source">Source Code Inti</a></li>
+  <li><a href="#syntax">Penjelasan Sintaks</a></li>
+  <li><a href="#alur">Alur Kerja</a></li>
+  <li><a href="#uji">Cara Uji</a></li>
+  <li><a href="#file">Daftar File Baru &amp; Dimodifikasi</a></li>
+  <li><a href="#masalah">Troubleshooting</a></li>
+  <li><a href="#ringkasan">Ringkasan Perintah</a></li>
+  <li><a href="#latihan">Soal Latihan</a></li>
+  <li><a href="#referensi">Referensi</a></li>
+</ol>
+
+<h2 id="pendahuluan">1. Pendahuluan</h2>
+<p>Halaman CRUD biasanya hanya menampilkan data di browser. Padahal di dunia akademik, data sering harus
+<strong>dicetak</strong> atau <strong>diunduh</strong>: KRS untuk tanda tangan wali akademik, kartu mahasiswa,
+daftar mahasiswa untuk arsip, dan jadwal kuliah untuk ditempel di kelas.</p>
+<p>Modul ini menambahkan kemampuan tersebut tanpa mengubah struktur database. Semua data sudah ada di tabel
+<code>mahasiswa</code>, <code>kelas</code>, <code>mata_kuliah</code>, <code>jadwal_kuliah</code>, dan
+<code>krs</code>; yang baru adalah <em>cara mengemas data itu menjadi file</em>.</p>
+
+<h3>1.1 Hasil akhir</h3>
+<table>
+<thead>
+<tr><th>Dokumen</th><th>Format</th><th>Isi</th><th>Dicetak dari</th></tr>
+</thead>
+<tbody>
+<tr><td>KRS</td><td>PDF A4 portrait</td><td>Identitas user, periode, daftar mata kuliah, total SKS, tanda tangan</td><td>Halaman KRS, data milik user yang login</td></tr>
+<tr><td>Data mahasiswa</td><td>PDF landscape + Excel</td><td>No, NIM, nama, jurusan, angkatan, email, kelas</td><td>Halaman Mahasiswa</td></tr>
+<tr><td>Kartu mahasiswa</td><td>PDF 85,6 &times; 54 mm</td><td>Foto, nama, NIM, jurusan, kelas, angkatan</td><td>Tombol Kartu per mahasiswa</td></tr>
+<tr><td>Mahasiswa + jadwal</td><td>PDF A4 portrait</td><td>Identitas mahasiswa + jadwal kelasnya + total SKS</td><td>Tombol Jadwal per mahasiswa</td></tr>
+<tr><td>Jadwal kuliah</td><td>PDF landscape + Excel</td><td>Kelas, mata kuliah, SKS, dosen, ruangan, hari, jam</td><td>Halaman Jadwal Kuliah</td></tr>
+</tbody>
+</table>
+
+<h3>1.2 Batasan modul</h3>
+<ul>
+<li>Tidak ada migration atau tabel baru. Modul ini hanya membaca data yang sudah ada.</li>
+<li>Tidak ada perubahan pada proses CRUD dan validasi yang sudah berjalan.</li>
+<li>Semua export data master dibatasi untuk <strong>admin</strong>; KRS hanya untuk pemiliknya.</li>
+<li>Nama file dibuat statis (mis. <code>data-mahasiswa.pdf</code>) agar mudah diuji dan diarsipkan.</li>
+</ul>
+
+<h2 id="konsep">2. Konsep Singkat PDF &amp; Excel</h2>
+
+<h3>2.1 Export adalah response download</h3>
+<p>Halaman HTML biasa mengembalikan <code>View</code>. Export mengembalikan <strong>file</strong>. Karena itu
+method controller tidak memakai <code>return view(...)</code>, tetapi <code>return ...-&gt;download(...)</code>.
+Browser menerima header <code>Content-Disposition: attachment</code> lalu menampilkan dialog unduh.</p>
+<div class="flow">
+Request GET &nbsp;→&nbsp; route &nbsp;→&nbsp; controller mengambil data &nbsp;→&nbsp; data dikemas
+&nbsp;→&nbsp; response berisi file &nbsp;→&nbsp; browser mengunduh
+</div>
+
+<h3>2.2 Dua cara mengemas data</h3>
+<table>
+<thead>
+<tr><th>Format</th><th>Package</th><th>Cara kerja</th><th>Cocok untuk</th></tr>
+</thead>
+<tbody>
+<tr><td>PDF</td><td><code>barryvdh/laravel-dompdf</code></td><td>Blade di-render menjadi HTML, lalu Dompdf mengubah HTML/CSS menjadi PDF</td><td>Dokumen dengan kop, tanda tangan, kartu, layout khusus</td></tr>
+<tr><td>Excel</td><td><code>maatwebsite/excel</code></td><td>Array/Collection dikirim ke class exporter, lalu PhpSpreadsheet menulis file <code>.xlsx</code></td><td>Data tabel yang akan diolah lagi</td></tr>
+</tbody>
+</table>
+
+<h3>2.3 Kenapa dibuat reusable?</h3>
+<p>Kalau setiap tabel punya class Excel dan template PDF sendiri, kita akan menulis kode yang hampir sama
+berulang kali. Modul ini memakai pola:</p>
+<ol>
+<li><strong>Satu</strong> <code>GenericTableExport</code> untuk semua data tabular.</li>
+<li><strong>Satu</strong> <code>exports/table.blade.php</code> untuk semua PDF tabel.</li>
+<li>Tiap controller hanya menyiapkan <code>headings</code> dan <code>rows</code>.</li>
+<li>Dokumen khusus (kartu, KRS, mahasiswa + jadwal) memakai view sendiri karena layout-nya berbeda.</li>
+</ol>
+<p>Hasilnya: menambah export untuk tabel baru (mis. dosen) nanti cukup menambah method controller dan
+mendaftarkan route, tanpa membuat class Excel baru.</p>
+
+<h3>2.4 Versi package yang dipakai</h3>
+<table>
+<thead>
+<tr><th>Package</th><th>Versi terpasang</th><th>Fungsi</th></tr>
+</thead>
+<tbody>
+<tr><td><code>barryvdh/laravel-dompdf</code></td><td><code>v3.1.2</code></td><td>Wrapper Dompdf untuk Laravel, menyediakan facade <code>Pdf</code></td></tr>
+<tr><td><code>maatwebsite/excel</code></td><td><code>3.1.70</code></td><td>Export/import Excel, menyediakan facade <code>Excel</code></td></tr>
+<tr><td><code>dompdf/dompdf</code></td><td><code>v3.1.6</code></td><td>Engine HTML ke PDF</td></tr>
+<tr><td><code>phpoffice/phpspreadsheet</code></td><td><code>1.30.9</code></td><td>Engine penulis file spreadsheet</td></tr>
+</tbody>
+</table>
+
+<h2 id="rancangan">3. Rancangan Fitur</h2>
+
+<h3>3.1 Daftar route</h3>
+<table>
+<thead>
+<tr><th>Method</th><th>URI</th><th>Nama route</th><th>Aksi</th><th>Akses</th></tr>
+</thead>
+<tbody>
+<tr><td>GET</td><td><code>/mahasiswa/export/pdf</code></td><td><code>mahasiswa.export-pdf</code></td><td>Semua mahasiswa &rarr; PDF</td><td><code>permission:menu-mahasiswa</code> + <code>role:admin</code></td></tr>
+<tr><td>GET</td><td><code>/mahasiswa/export/excel</code></td><td><code>mahasiswa.export-excel</code></td><td>Semua mahasiswa &rarr; Excel</td><td><code>permission:menu-mahasiswa</code> + <code>role:admin</code></td></tr>
+<tr><td>GET</td><td><code>/mahasiswa/{mahasiswa}/kartu</code></td><td><code>mahasiswa.kartu</code></td><td>Kartu mahasiswa &rarr; PDF</td><td><code>permission:menu-mahasiswa</code> + <code>role:admin</code></td></tr>
+<tr><td>GET</td><td><code>/mahasiswa/{mahasiswa}/jadwal</code></td><td><code>mahasiswa.jadwal</code></td><td>Mahasiswa + jadwal kelas &rarr; PDF</td><td><code>permission:menu-mahasiswa</code> + <code>role:admin</code></td></tr>
+<tr><td>GET</td><td><code>/jadwal-kuliah/export/pdf</code></td><td><code>jadwal-kuliah.export-pdf</code></td><td>Semua jadwal &rarr; PDF</td><td><code>permission:menu-jadwal-kuliah</code> + <code>role:admin</code></td></tr>
+<tr><td>GET</td><td><code>/jadwal-kuliah/export/excel</code></td><td><code>jadwal-kuliah.export-excel</code></td><td>Semua jadwal &rarr; Excel</td><td><code>permission:menu-jadwal-kuliah</code> + <code>role:admin</code></td></tr>
+<tr><td>GET</td><td><code>/krs/cetak</code></td><td><code>krs.cetak</code></td><td>KRS milik user &rarr; PDF</td><td><code>permission:menu-krs</code></td></tr>
+</tbody>
+</table>
+
+<h3>3.2 Pembagian hak akses</h3>
+<table>
+<thead>
+<tr><th>Dokumen</th><th>Kenapa dibatasi</th></tr>
+</thead>
+<tbody>
+<tr><td>Export mahasiswa</td><td>Berisi data pribadi seluruh mahasiswa, jadi hanya admin.</td></tr>
+<tr><td>Export jadwal</td><td>Data operasional akademik, tombol hanya muncul untuk admin.</td></tr>
+<tr><td>Kartu &amp; mahasiswa + jadwal</td><td>Dokumen per mahasiswa, dibuat dari halaman admin.</td></tr>
+<tr><td>KRS</td><td>Query selalu memakai <code>user_id</code> milik user login, jadi user tidak bisa mencetak KRS orang lain.</td></tr>
+</tbody>
+</table>
+
+<h3>3.3 Peta file</h3>
+<table>
+<thead>
+<tr><th>Jenis</th><th>File</th><th>Peran</th></tr>
+</thead>
+<tbody>
+<tr><td><span class="badge badge-new">BARU</span></td><td><code>app/Exports/GenericTableExport.php</code></td><td>Exporter Excel reusable</td></tr>
+<tr><td><span class="badge badge-new">BARU</span></td><td><code>resources/views/exports/table.blade.php</code></td><td>Template PDF tabel reusable</td></tr>
+<tr><td><span class="badge badge-new">BARU</span></td><td><code>resources/views/exports/kartu-mahasiswa.blade.php</code></td><td>Layout kartu 85,6 &times; 54 mm</td></tr>
+<tr><td><span class="badge badge-new">BARU</span></td><td><code>resources/views/exports/mahasiswa-jadwal.blade.php</code></td><td>Laporan mahasiswa + jadwal</td></tr>
+<tr><td><span class="badge badge-new">BARU</span></td><td><code>resources/views/exports/krs.blade.php</code></td><td>Dokumen KRS</td></tr>
+<tr><td><span class="badge badge-new">BARU</span></td><td><code>tests/Feature/ExportTest.php</code></td><td>10 feature test export</td></tr>
+</tbody>
+</table>
+
+<h2 id="perintah">4. Perintah yang Dijalankan</h2>
+<p>Semua perintah dijalankan dari root project <code>F:\ase11\belajar-laravel</code>. Modul ini
+<strong>tidak memakai</strong> <code>php artisan migrate</code> atau <code>db:seed</code> karena tidak ada
+perubahan database.</p>
+
+<table>
+<thead>
+<tr><th>No</th><th>Perintah</th><th>Fungsi</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><code>composer require "barryvdh/laravel-dompdf:^3.1" "maatwebsite/excel:^3.1" --dry-run --no-interaction</code></td><td>Cek kompatibilitas tanpa mengubah project</td></tr>
+<tr><td>2</td><td><code>composer require "barryvdh/laravel-dompdf:^3.1" "maatwebsite/excel:^3.1" --no-interaction</code></td><td>Install package PDF &amp; Excel</td></tr>
+<tr><td>3</td><td><code>composer dump-autoload --no-scripts --no-interaction</code></td><td>Regenerasi autoloader Composer</td></tr>
+<tr><td>4</td><td><code>php artisan package:discover --ansi</code></td><td>Daftarkan service provider &amp; facade package</td></tr>
+<tr><td>5</td><td><code>php artisan route:list --path=mahasiswa</code></td><td>Verifikasi route mahasiswa</td></tr>
+<tr><td>6</td><td><code>php artisan route:list --path=jadwal-kuliah</code></td><td>Verifikasi route jadwal</td></tr>
+<tr><td>7</td><td><code>php artisan route:list --path=krs</code></td><td>Verifikasi route KRS</td></tr>
+<tr><td>8</td><td><code>php artisan test --filter=ExportTest</code></td><td>Jalankan 10 test export</td></tr>
+<tr><td>9</td><td><code>php artisan test</code></td><td>Regresi seluruh fitur</td></tr>
+<tr><td>10</td><td><code>vendor\bin\pint app\Exports\GenericTableExport.php app\Http\Controllers\MahasiswaController.php app\Http\Controllers\JadwalKuliahController.php app\Http\Controllers\KrsController.php app\Models\JadwalKuliah.php tests\Feature\ExportTest.php</code></td><td>Rapikan gaya kode file yang disentuh</td></tr>
+</tbody>
+</table>
+
+<h2 id="langkah">5. Langkah Implementasi</h2>
+
+<div class="step">
+<h3>5.1 Cek kompatibilitas package <span class="badge badge-updated">PERINTAH</span></h3>
+<pre><code class="language-bash">composer require "barryvdh/laravel-dompdf:^3.1" "maatwebsite/excel:^3.1" --dry-run --no-interaction</code></pre>
+<p class="file"><strong>File berubah:</strong> tidak ada (simulasi).</p>
+<p><code>--dry-run</code> menyuruh Composer menghitung dependency tanpa menulis <code>composer.json</code>,
+<code>composer.lock</code>, atau folder <code>vendor</code>. Hasilnya kedua package cocok dengan
+Laravel 12 dan PHP 8.2.</p>
+<div class="note">
+Di Windows, tanda <code>^</code> harus diapit tanda kutip. Kalau ditulis tanpa kutip, <code>cmd.exe</code>
+membacanya sebagai karakter escape sehingga versi berubah menjadi <code>3.1</code> persis dan gagal.
+</div>
+</div>
+
+<div class="step">
+<h3>5.2 Install package <span class="badge badge-updated">PERINTAH</span></h3>
+<pre><code class="language-bash">composer require "barryvdh/laravel-dompdf:^3.1" "maatwebsite/excel:^3.1" --no-interaction</code></pre>
+<p class="file"><strong>File berubah:</strong> <code>composer.json</code>, <code>composer.lock</code>, <code>vendor/</code></p>
+<p><code>composer require</code> menambahkan dependency ke <code>require</code>, mengunci versi di
+<code>composer.lock</code>, lalu mengunduh package beserta dependency-nya. Simbol <code>^3.1</code> berarti
+&ldquo;minimal 3.1, tetapi masih di bawah 4.0&rdquo;.</p>
+</div>
+
+<div class="step">
+<h3>5.3 Regenerasi autoloader &amp; discovery <span class="badge badge-updated">PERINTAH</span></h3>
+<pre><code class="language-bash">composer dump-autoload --no-scripts --no-interaction
+php artisan package:discover --ansi</code></pre>
+<p class="file"><strong>File dihasilkan:</strong> <code>vendor/composer/autoload_*.php</code>,
+<code>bootstrap/cache/packages.php</code> (tidak di-commit).</p>
+<p><code>dump-autoload</code> membangun ulang peta class agar namespace baru dikenali. <code>package:discover</code>
+mendaftarkan service provider dan facade package ke Laravel. Setelah itu <code>Pdf</code> dan
+<code>Excel</code> bisa dipakai.</p>
+<p>Di mesin ini perintah install sempat timeout setelah proses unduh, sehingga dua perintah di atas dijalankan
+manual untuk menuntaskan registrasi package.</p>
+</div>
+
+<div class="step">
+<h3>5.4 Buat exporter Excel generik <span class="badge badge-new">FILE BARU</span></h3>
+<p class="file"><strong>File baru:</strong> <code>app/Exports/GenericTableExport.php</code></p>
+<p>Tidak ada perintah artisan; file dibuat langsung. Class ini menerima <code>headings</code> dan
+<code>rows</code>, lalu Laravel Excel menuliskannya menjadi file <code>.xlsx</code>. Kode lengkap ada di
+<a href="#source-export">bagian 6.1</a>.</p>
+</div>
+
+<div class="step">
+<h3>5.5 Buat template PDF tabel generik <span class="badge badge-new">FILE BARU</span></h3>
+<p class="file"><strong>File baru:</strong> <code>resources/views/exports/table.blade.php</code></p>
+<p>Template ini dipakai oleh PDF mahasiswa dan jadwal. Isinya kop sederhana, judul, waktu cetak, dan tabel
+yang jumlah kolomnya mengikuti array <code>$headings</code>. CSS memakai <code>@page</code> agar margin PDF
+konsisten.</p>
+</div>
+
+<div class="step">
+<h3>5.6 Tambah export mahasiswa <span class="badge badge-updated">FILE DIUBAH</span></h3>
+<p class="file"><strong>File diubah:</strong> <code>app/Http/Controllers/MahasiswaController.php</code>,
+<code>resources/views/mahasiswa/index.blade.php</code></p>
+<p class="file"><strong>Perintah:</strong> tidak ada (method dan tombol dibuat langsung).</p>
+<p>Empat method ditambahkan: <code>exportPdf</code>, <code>exportExcel</code>, <code>kartu</code>, dan
+<code>mahasiswaJadwal</code>. Dua helper privat menyiapkan baris tabel dan mengubah foto menjadi data URI.</p>
+<p>Data diambil dengan <code>Mahasiswa::with('kelas')</code> agar relasi kelas dimuat sekali (menghindari
+query berulang / N+1), lalu <code>orderBy('id')</code> supaya urutan PDF dan Excel sama.</p>
+</div>
+
+<div class="step">
+<h3>5.7 Buat kartu mahasiswa <span class="badge badge-new">FILE BARU</span> <span class="badge badge-updated">FILE DIUBAH</span></h3>
+<p class="file"><strong>File baru:</strong> <code>resources/views/exports/kartu-mahasiswa.blade.php</code><br>
+<strong>File diubah:</strong> <code>app/Http/Controllers/MahasiswaController.php</code></p>
+<p class="file"><strong>Perintah:</strong> tidak ada (view dan method dibuat langsung).</p>
+<p>Kartu memakai ukuran kertas khusus 85,6 &times; 54 mm (ukuran kartu ATM/CR80). Foto dibaca dari disk
+<code>public</code>, diubah ke base64, lalu ditanam langsung di HTML agar Dompdf tidak perlu mengakses URL
+gambar.</p>
+<div class="danger">
+<strong>Penting:</strong> elemen kartu tidak boleh diberi <code>height: 54mm</code> biasa. Dompdf bisa
+menganggapnya melewati batas halaman dan menghasilkan <strong>2 halaman</strong>. Solusi yang dipakai:
+posisi <code>absolute</code> dengan ukuran halaman yang sama, lalu border dibuat oleh elemen <code>.frame</code>
+terpisah.
+</div>
+</div>
+
+<div class="step">
+<h3>5.8 Buat laporan mahasiswa + jadwal <span class="badge badge-new">FILE BARU</span> <span class="badge badge-updated">FILE DIUBAH</span></h3>
+<p class="file"><strong>File baru:</strong> <code>resources/views/exports/mahasiswa-jadwal.blade.php</code><br>
+<strong>File diubah:</strong> <code>app/Http/Controllers/MahasiswaController.php</code></p>
+<p class="file"><strong>Perintah:</strong> tidak ada (view dan method dibuat langsung).</p>
+<p>Method <code>mahasiswaJadwal()</code> mengambil jadwal berdasarkan <code>kelas_id</code> mahasiswa. Urutan
+hari memakai konstanta <code>JadwalKuliah::HARI</code>, lalu diurutkan berdasarkan jam. Jadi Senin selalu
+muncul sebelum Selasa, bukan urut alfabet.</p>
+</div>
+
+<div class="step">
+<h3>5.9 Buat cetak KRS <span class="badge badge-new">FILE BARU</span> <span class="badge badge-updated">FILE DIUBAH</span></h3>
+<p class="file"><strong>File baru:</strong> <code>resources/views/exports/krs.blade.php</code><br>
+<strong>File diubah:</strong> <code>app/Http/Controllers/KrsController.php</code>,
+<code>resources/views/krs/index.blade.php</code></p>
+<p class="file"><strong>Perintah:</strong> tidak ada (view dan method dibuat langsung).</p>
+<p>Method <code>cetak()</code> hanya mengambil baris <code>krs</code> milik user yang login pada periode aktif.
+Kalau kosong, user dikembalikan dengan pesan error. Kalau ada, data dikirim ke view PDF bersama total SKS.</p>
+</div>
+
+<div class="step">
+<h3>5.10 Tambah export jadwal kuliah <span class="badge badge-updated">FILE DIUBAH</span></h3>
+<p class="file"><strong>File diubah:</strong> <code>app/Http/Controllers/JadwalKuliahController.php</code>,
+<code>app/Models/JadwalKuliah.php</code>, <code>resources/views/jadwal_kuliah/index.blade.php</code></p>
+<p class="file"><strong>Perintah:</strong> tidak ada (method dan konstanta dibuat langsung).</p>
+<p>Constanta <code>JadwalKuliah::HARI</code> ditambahkan agar urutan hari bisa dipakai di dua tempat: laporan
+mahasiswa + jadwal dan export jadwal. Dua method export memakai template serta exporter yang sama dengan
+mahasiswa.</p>
+</div>
+
+<div class="step">
+<h3>5.11 Daftarkan route &amp; middleware <span class="badge badge-updated">FILE DIUBAH</span></h3>
+<p class="file"><strong>File diubah:</strong> <code>routes/web.php</code></p>
+<p class="file"><strong>Perintah:</strong> tidak ada (route ditulis langsung).</p>
+<p>Tujuh route baru diletakkan di grup permission yang sudah ada. Route export mahasiswa dan jadwal dibungkus
+<code>role:admin</code>, sedangkan route KRS tetap di grup <code>permission:menu-krs</code> karena datanya
+milik user.</p>
+<pre><code class="language-php">Route::middleware('permission:menu-mahasiswa')-&gt;group(function () {
+    Route::middleware('role:admin')-&gt;group(function () {
+        Route::get('mahasiswa/export/pdf', [MahasiswaController::class, 'exportPdf'])-&gt;name('mahasiswa.export-pdf');
+        Route::get('mahasiswa/export/excel', [MahasiswaController::class, 'exportExcel'])-&gt;name('mahasiswa.export-excel');
+        Route::get('mahasiswa/{mahasiswa}/kartu', [MahasiswaController::class, 'kartu'])-&gt;name('mahasiswa.kartu');
+        Route::get('mahasiswa/{mahasiswa}/jadwal', [MahasiswaController::class, 'mahasiswaJadwal'])-&gt;name('mahasiswa.jadwal');
+    });
+});
+
+Route::middleware('permission:menu-jadwal-kuliah')-&gt;group(function () {
+    Route::middleware('role:admin')-&gt;group(function () {
+        Route::get('jadwal-kuliah/export/pdf', [JadwalKuliahController::class, 'exportPdf'])-&gt;name('jadwal-kuliah.export-pdf');
+        Route::get('jadwal-kuliah/export/excel', [JadwalKuliahController::class, 'exportExcel'])-&gt;name('jadwal-kuliah.export-excel');
+    });
+});
+
+Route::middleware('permission:menu-krs')-&gt;group(function () {
+    Route::get('krs/cetak', [KrsController::class, 'cetak'])-&gt;name('krs.cetak');
+});</code></pre>
+<p><code>{mahasiswa}</code> adalah <em>route model binding</em>: Laravel otomatis mencari
+<code>Mahasiswa</code> berdasarkan ID di URL dan mengirim objeknya ke controller. Kalau ID tidak ada,
+Laravel otomatis mengembalikan 404.</p>
+</div>
+
+<div class="step">
+<h3>5.12 Tambah tombol di halaman <span class="badge badge-updated">FILE DIUBAH</span></h3>
+<p class="file"><strong>File diubah:</strong> <code>resources/views/mahasiswa/index.blade.php</code>,
+<code>resources/views/jadwal_kuliah/index.blade.php</code>, <code>resources/views/krs/index.blade.php</code></p>
+<p class="file"><strong>Perintah:</strong> tidak ada (tombol ditulis langsung di Blade).</p>
+<p>Tombol diletakkan dalam <code>@role('admin')</code> agar user mahasiswa tidak melihat tautan yang akan
+menghasilkan 403. Tombol KRS hanya muncul jika sudah ada KRS tersimpan.</p>
+<pre><code class="language-blade">@role('admin')
+    &lt;a href="{{ route('mahasiswa.export-pdf') }}" class="btn"&gt;Export PDF&lt;/a&gt;
+    &lt;a href="{{ route('mahasiswa.export-excel') }}" class="btn"&gt;Export Excel&lt;/a&gt;
+@endrole
+
+{{-- per baris mahasiswa --}}
+&lt;a href="{{ route('mahasiswa.kartu', $mhs) }}" class="btn"&gt;Kartu&lt;/a&gt;
+&lt;a href="{{ route('mahasiswa.jadwal', $mhs) }}" class="btn"&gt;Jadwal&lt;/a&gt;</code></pre>
+</div>
+
+<div class="step">
+<h3>5.13 Tulis feature test <span class="badge badge-new">FILE BARU</span> <span class="badge badge-updated">PERINTAH</span></h3>
+<p class="file"><strong>File baru:</strong> <code>tests/Feature/ExportTest.php</code></p>
+<pre><code class="language-bash">php artisan test --filter=ExportTest
+php artisan test</code></pre>
+<p>Test pertama memastikan setiap dokumen mengembalikan file dengan nama dan tipe yang benar. Test berikutnya
+memastikan KRS kosong ditolak, user biasa tidak boleh export data master, dan tamu diarahkan ke login.</p>
+<p>Hasil: <strong>10 test export lulus (29 assertion)</strong>; seluruh suite <strong>28 test lulus
+(98 assertion)</strong>.</p>
+</div>
+
+<div class="step">
+<h3>5.14 Rapikan gaya kode <span class="badge badge-updated">PERINTAH</span></h3>
+<p class="file"><strong>File diubah:</strong> formatting file PHP yang disentuh.</p>
+<pre><code class="language-bash">vendor\bin\pint app\Exports\GenericTableExport.php app\Http\Controllers\MahasiswaController.php app\Http\Controllers\JadwalKuliahController.php app\Http\Controllers\KrsController.php app\Models\JadwalKuliah.php tests\Feature\ExportTest.php</code></pre>
+<p>Pint merapikan gaya kode mengikuti preset Laravel. Hasil: 6 file diperiksa, 2 masalah gaya diperbaiki,
+dan seluruh file yang disentuh lulus pengecekan.</p>
+</div>
+
+<div class="step">
+<h3>5.15 Verifikasi route <span class="badge badge-updated">PERINTAH</span></h3>
+<pre><code class="language-bash">php artisan route:list --path=mahasiswa
+php artisan route:list --path=jadwal-kuliah
+php artisan route:list --path=krs</code></pre>
+<p class="file"><strong>File berubah:</strong> tidak ada.</p>
+<p>Pastikan route export muncul, memakai middleware yang benar, dan tidak tertangkap oleh route
+<code>{mahasiswa}</code> atau <code>{jadwal_kuliah}</code>.</p>
+</div>
+
+<h2 id="source">6. Source Code Inti</h2>
+
+<h3 id="source-export">6.1 Exporter Excel generik <span class="badge badge-new">BARU</span></h3>
+<p class="file">File: <code>app/Exports/GenericTableExport.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+namespace App\Exports;
+
+use Maatwebsite\Excel\Concerns\FromArray;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize;
+use Maatwebsite\Excel\Concerns\WithEvents;
+use Maatwebsite\Excel\Concerns\WithHeadings;
+use Maatwebsite\Excel\Events\AfterSheet;
+
+class GenericTableExport implements FromArray, ShouldAutoSize, WithEvents, WithHeadings
+{
+    public function __construct(
+        private readonly array $headings,
+        private readonly array $rows,
+    ) {}
+
+    public function array(): array
+    {
+        return $this->rows;
+    }
+
+    public function headings(): array
+    {
+        return $this->headings;
+    }
+
+    public function registerEvents(): array
+    {
+        return [
+            AfterSheet::class =&gt; function (AfterSheet $event): void {
+                $lastColumn = $event-&gt;sheet-&gt;getHighestColumn();
+
+                $event-&gt;sheet-&gt;getStyle("A1:{$lastColumn}1")-&gt;getFont()-&gt;setBold(true);
+                $event-&gt;sheet-&gt;freezePane('A2');
+            },
+        ];
+    }
+}</code></pre>
+
+<h3>6.2 Tambahan di MahasiswaController <span class="badge badge-updated">DIUBAH</span></h3>
+<p class="file">File: <code>app/Http/Controllers/MahasiswaController.php</code></p>
+<pre><code class="language-php">private const EXPORT_HEADINGS = ['No', 'NIM', 'Nama', 'Jurusan', 'Angkatan', 'Email', 'Kelas'];
+
+public function exportPdf(): Response
+{
+    $mahasiswa = Mahasiswa::with('kelas')-&gt;orderBy('id')-&gt;get();
+
+    return Pdf::loadView('exports.table', [
+        'title' =&gt; 'Data Mahasiswa',
+        'subtitle' =&gt; $mahasiswa-&gt;count().' mahasiswa',
+        'headings' =&gt; self::EXPORT_HEADINGS,
+        'rows' =&gt; $this-&gt;mahasiswaRows($mahasiswa),
+        'printedBy' =&gt; auth()-&gt;user()-&gt;name,
+    ])-&gt;setPaper('a4', 'landscape')-&gt;download('data-mahasiswa.pdf');
+}
+
+public function exportExcel(): Response
+{
+    $mahasiswa = Mahasiswa::with('kelas')-&gt;orderBy('id')-&gt;get();
+
+    return Excel::download(
+        new GenericTableExport(self::EXPORT_HEADINGS, $this-&gt;mahasiswaRows($mahasiswa)),
+        'data-mahasiswa.xlsx'
+    );
+}
+
+public function kartu(Mahasiswa $mahasiswa): Response
+{
+    $mahasiswa-&gt;load('kelas');
+
+    return Pdf::loadView('exports.kartu-mahasiswa', [
+        'mahasiswa' =&gt; $mahasiswa,
+        'fotoDataUri' =&gt; $this-&gt;fotoDataUri($mahasiswa-&gt;foto),
+    ])-&gt;setPaper([0, 0, 242.65, 153.07], 'portrait')
+        -&gt;download('kartu-mahasiswa-'.$mahasiswa-&gt;nim.'.pdf');
+}
+
+public function mahasiswaJadwal(Mahasiswa $mahasiswa): Response
+{
+    $mahasiswa-&gt;load('kelas');
+
+    $jadwal = JadwalKuliah::with(['mataKuliah', 'dosen', 'ruangan'])
+        -&gt;where('kelas_id', $mahasiswa-&gt;kelas_id)
+        -&gt;get()
+        -&gt;sortBy(fn (JadwalKuliah $item) =&gt; [
+            array_search($item-&gt;hari, JadwalKuliah::HARI, true),
+            substr($item-&gt;jam_mulai, 0, 5),
+        ])
+        -&gt;values();
+
+    return Pdf::loadView('exports.mahasiswa-jadwal', compact('mahasiswa', 'jadwal'))
+        -&gt;setPaper('a4', 'portrait')
+        -&gt;download('jadwal-mahasiswa-'.$mahasiswa-&gt;nim.'.pdf');
+}
+
+private function mahasiswaRows(Collection $mahasiswa): array
+{
+    return $mahasiswa-&gt;values()
+        -&gt;map(fn (Mahasiswa $item, int $index) =&gt; [
+            $index + 1,
+            $item-&gt;nim,
+            $item-&gt;nama,
+            $item-&gt;jurusan,
+            $item-&gt;angkatan,
+            $item-&gt;email ?? '-',
+            $item-&gt;kelas-&gt;nama_kelas ?? '-',
+        ])
+        -&gt;all();
+}
+
+private function fotoDataUri(?string $foto): ?string
+{
+    if (! $foto || ! Storage::disk('public')-&gt;exists($foto)) {
+        return null;
+    }
+
+    $mime = Storage::disk('public')-&gt;mimeType($foto) ?: 'image/webp';
+
+    return 'data:'.$mime.';base64,'.base64_encode(Storage::disk('public')-&gt;get($foto));
+}</code></pre>
+
+<h3>6.3 Tambahan di JadwalKuliahController <span class="badge badge-updated">DIUBAH</span></h3>
+<p class="file">File: <code>app/Http/Controllers/JadwalKuliahController.php</code></p>
+<pre><code class="language-php">private const EXPORT_HEADINGS = ['No', 'Kelas', 'Mata Kuliah', 'SKS', 'Dosen', 'Ruangan', 'Hari', 'Jam'];
+
+public function exportPdf(): Response
+{
+    $jadwal = $this-&gt;jadwalUntukExport();
+
+    return Pdf::loadView('exports.table', [
+        'title' =&gt; 'Data Jadwal Kuliah',
+        'subtitle' =&gt; $jadwal-&gt;count().' jadwal',
+        'headings' =&gt; self::EXPORT_HEADINGS,
+        'rows' =&gt; $this-&gt;jadwalRows($jadwal),
+        'printedBy' =&gt; auth()-&gt;user()-&gt;name,
+    ])-&gt;setPaper('a4', 'landscape')-&gt;download('data-jadwal-kuliah.pdf');
+}
+
+public function exportExcel(): Response
+{
+    $jadwal = $this-&gt;jadwalUntukExport();
+
+    return Excel::download(
+        new GenericTableExport(self::EXPORT_HEADINGS, $this-&gt;jadwalRows($jadwal)),
+        'data-jadwal-kuliah.xlsx'
+    );
+}
+
+private function jadwalUntukExport(): Collection
+{
+    return JadwalKuliah::with(['kelas', 'mataKuliah', 'dosen', 'ruangan'])
+        -&gt;get()
+        -&gt;sortBy(fn (JadwalKuliah $item) =&gt; [
+            $item-&gt;kelas-&gt;nama_kelas ?? '',
+            array_search($item-&gt;hari, JadwalKuliah::HARI, true),
+            substr($item-&gt;jam_mulai, 0, 5),
+        ])
+        -&gt;values();
+}
+
+private function jadwalRows(Collection $jadwal): array
+{
+    return $jadwal-&gt;map(fn (JadwalKuliah $item, int $index) =&gt; [
+        $index + 1,
+        $item-&gt;kelas-&gt;nama_kelas ?? '-',
+        $item-&gt;mataKuliah-&gt;nama_mata_kuliah ?? '-',
+        $item-&gt;mataKuliah-&gt;sks ?? '-',
+        $item-&gt;dosen-&gt;nama ?? '-',
+        $item-&gt;ruangan ? $item-&gt;ruangan-&gt;nama.' ('.$item-&gt;ruangan-&gt;kode_ruangan.')' : '-',
+        $item-&gt;hari,
+        substr($item-&gt;jam_mulai, 0, 5).' - '.substr($item-&gt;jam_selesai, 0, 5),
+    ])-&gt;all();
+}</code></pre>
+
+<h3>6.4 Cetak KRS <span class="badge badge-updated">DIUBAH</span></h3>
+<p class="file">File: <code>app/Http/Controllers/KrsController.php</code></p>
+<pre><code class="language-php">public function cetak(Request $request): Response
+{
+    $tahunAkademik = config('krs.tahun_akademik');
+    $semester = config('krs.semester');
+
+    $items = Krs::with('mataKuliah')
+        -&gt;where('user_id', $request-&gt;user()-&gt;id)
+        -&gt;where('tahun_akademik', $tahunAkademik)
+        -&gt;where('semester', $semester)
+        -&gt;orderBy('id')
+        -&gt;get();
+
+    if ($items-&gt;isEmpty()) {
+        return back()-&gt;with('error', 'Belum ada KRS tersimpan untuk dicetak.');
+    }
+
+    return Pdf::loadView('exports.krs', [
+        'user' =&gt; $request-&gt;user(),
+        'items' =&gt; $items,
+        'tahunAkademik' =&gt; $tahunAkademik,
+        'semester' =&gt; $semester,
+        'totalSks' =&gt; $items-&gt;sum(fn (Krs $item) =&gt; $item-&gt;mataKuliah-&gt;sks),
+    ])-&gt;setPaper('a4', 'portrait')-&gt;download('krs-'.$request-&gt;user()-&gt;id.'.pdf');
+}</code></pre>
+
+<h3>6.5 Route lengkap <span class="badge badge-updated">DIUBAH</span></h3>
+<p class="file">File: <code>routes/web.php</code></p>
+<pre><code class="language-php">Route::middleware('permission:menu-mahasiswa')-&gt;group(function () {
+    Route::middleware('role:admin')-&gt;group(function () {
+        Route::get('mahasiswa/export/pdf', [MahasiswaController::class, 'exportPdf'])-&gt;name('mahasiswa.export-pdf');
+        Route::get('mahasiswa/export/excel', [MahasiswaController::class, 'exportExcel'])-&gt;name('mahasiswa.export-excel');
+        Route::get('mahasiswa/{mahasiswa}/kartu', [MahasiswaController::class, 'kartu'])-&gt;name('mahasiswa.kartu');
+        Route::get('mahasiswa/{mahasiswa}/jadwal', [MahasiswaController::class, 'mahasiswaJadwal'])-&gt;name('mahasiswa.jadwal');
+    });
+
+    Route::resource('mahasiswa', MahasiswaController::class)-&gt;except(['index', 'show'])-&gt;middleware('role:admin');
+    Route::resource('mahasiswa', MahasiswaController::class)-&gt;only(['index', 'show']);
+});
+
+Route::middleware('permission:menu-jadwal-kuliah')-&gt;group(function () {
+    Route::middleware('role:admin')-&gt;group(function () {
+        Route::get('jadwal-kuliah/export/pdf', [JadwalKuliahController::class, 'exportPdf'])-&gt;name('jadwal-kuliah.export-pdf');
+        Route::get('jadwal-kuliah/export/excel', [JadwalKuliahController::class, 'exportExcel'])-&gt;name('jadwal-kuliah.export-excel');
+    });
+
+    Route::resource('jadwal-kuliah', JadwalKuliahController::class)-&gt;except(['index', 'show'])-&gt;middleware('role:admin');
+    Route::resource('jadwal-kuliah', JadwalKuliahController::class)-&gt;only(['index', 'show']);
+});
+
+Route::middleware('permission:menu-krs')-&gt;group(function () {
+    Route::get('krs', [KrsController::class, 'index'])-&gt;name('krs.index');
+    Route::get('krs/cetak', [KrsController::class, 'cetak'])-&gt;name('krs.cetak');
+});</code></pre>
+
+<h3>6.6 Inti template PDF tabel <span class="badge badge-new">BARU</span></h3>
+<p class="file">File: <code>resources/views/exports/table.blade.php</code></p>
+<pre><code class="language-blade">&lt;style&gt;
+    @page {
+        margin: 16mm 12mm;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th,
+    td {
+        padding: 5px 6px;
+        border: 1px solid #888;
+        text-align: left;
+    }
+&lt;/style&gt;
+
+&lt;body&gt;
+    @php($dicetak = now()-&gt;timezone('Asia/Jakarta'))
+
+    &lt;div class="header"&gt;
+        &lt;h1&gt;SISTEM INFORMASI AKADEMIK&lt;/h1&gt;
+        &lt;p&gt;Laporan Data Akademik&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;h2&gt;{{ $title }}&lt;/h2&gt;
+
+    &lt;div class="meta"&gt;
+        Dicetak: {{ $dicetak-&gt;format('d/m/Y H:i') }} WIB
+        @isset($subtitle)
+            &amp;middot; {{ $subtitle }}
+        @endisset
+    &lt;/div&gt;
+
+    &lt;table&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                @foreach ($headings as $heading)
+                    &lt;th&gt;{{ $heading }}&lt;/th&gt;
+                @endforeach
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            @forelse ($rows as $row)
+                &lt;tr&gt;
+                    @foreach ($row as $cell)
+                        &lt;td&gt;{{ $cell }}&lt;/td&gt;
+                    @endforeach
+                &lt;/tr&gt;
+            @empty
+                &lt;tr&gt;
+                    &lt;td colspan="{{ count($headings) }}"&gt;Belum ada data.&lt;/td&gt;
+                &lt;/tr&gt;
+            @endforelse
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/body&gt;</code></pre>
+
+<h3>6.7 Inti layout kartu mahasiswa <span class="badge badge-new">BARU</span></h3>
+<p class="file">File: <code>resources/views/exports/kartu-mahasiswa.blade.php</code></p>
+<pre><code class="language-blade">&lt;style&gt;
+    @page {
+        size: 85.6mm 54mm;
+        margin: 0;
+    }
+
+    .card {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 85.6mm;
+        height: 54mm;
+    }
+
+    .frame {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 85mm;
+        height: 53.4mm;
+        border: 0.3mm solid #12326e;
+    }
+
+    .topbar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 85.6mm;
+        height: 10mm;
+        background-color: #12326e;
+    }
+
+    .content {
+        position: absolute;
+        top: 13mm;
+        left: 5mm;
+        width: 75.6mm;
+    }
+&lt;/style&gt;
+
+&lt;div class="card"&gt;
+    &lt;div class="frame"&gt;&lt;/div&gt;
+
+    &lt;div class="topbar"&gt;
+        &lt;strong&gt;SISTEM INFORMASI AKADEMIK&lt;/strong&gt;
+        &lt;span&gt;KARTU MAHASISWA&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;table class="content"&gt;
+        &lt;tr&gt;
+            &lt;td class="photo"&gt;
+                @if ($fotoDataUri)
+                    &lt;img src="{{ $fotoDataUri }}" alt="Foto {{ $mahasiswa-&gt;nama }}"&gt;
+                @else
+                    &lt;div class="empty"&gt;FOTO&lt;/div&gt;
+                @endif
+            &lt;/td&gt;
+            &lt;td class="identity"&gt;
+                &lt;p class="name"&gt;{{ $mahasiswa-&gt;nama }}&lt;/p&gt;
+                &lt;p class="nim"&gt;{{ $mahasiswa-&gt;nim }}&lt;/p&gt;
+                &lt;p&gt;{{ $mahasiswa-&gt;jurusan }} &amp;middot; {{ $mahasiswa-&gt;kelas-&gt;nama_kelas ?? '-' }}&lt;/p&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+
+<h3>6.8 Inti laporan mahasiswa + jadwal <span class="badge badge-new">BARU</span></h3>
+<p class="file">File: <code>resources/views/exports/mahasiswa-jadwal.blade.php</code></p>
+<pre><code class="language-blade">&lt;table class="identity"&gt;
+    &lt;tr&gt;&lt;td class="label"&gt;Nama&lt;/td&gt;&lt;td&gt;{{ $mahasiswa-&gt;nama }}&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td class="label"&gt;NIM&lt;/td&gt;&lt;td&gt;{{ $mahasiswa-&gt;nim }}&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td class="label"&gt;Kelas&lt;/td&gt;&lt;td&gt;{{ $mahasiswa-&gt;kelas-&gt;nama_kelas ?? '-' }}&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;Jadwal Kuliah&lt;/h3&gt;
+
+@if (! $mahasiswa-&gt;kelas)
+    &lt;div class="empty"&gt;Mahasiswa ini belum memiliki kelas.&lt;/div&gt;
+@elseif ($jadwal-&gt;isEmpty())
+    &lt;div class="empty"&gt;Belum ada jadwal untuk kelas ini.&lt;/div&gt;
+@else
+    &lt;table class="data"&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;No&lt;/th&gt;
+                &lt;th&gt;Hari&lt;/th&gt;
+                &lt;th&gt;Jam&lt;/th&gt;
+                &lt;th&gt;Mata Kuliah&lt;/th&gt;
+                &lt;th&gt;SKS&lt;/th&gt;
+                &lt;th&gt;Dosen&lt;/th&gt;
+                &lt;th&gt;Ruangan&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            @foreach ($jadwal as $item)
+                &lt;tr&gt;
+                    &lt;td&gt;{{ $loop-&gt;iteration }}&lt;/td&gt;
+                    &lt;td&gt;{{ $item-&gt;hari }}&lt;/td&gt;
+                    &lt;td&gt;{{ substr($item-&gt;jam_mulai, 0, 5) }} - {{ substr($item-&gt;jam_selesai, 0, 5) }}&lt;/td&gt;
+                    &lt;td&gt;{{ $item-&gt;mataKuliah-&gt;nama_mata_kuliah }}&lt;/td&gt;
+                    &lt;td&gt;{{ $item-&gt;mataKuliah-&gt;sks }}&lt;/td&gt;
+                    &lt;td&gt;{{ $item-&gt;dosen-&gt;nama }}&lt;/td&gt;
+                    &lt;td&gt;{{ $item-&gt;ruangan-&gt;nama }} ({{ $item-&gt;ruangan-&gt;kode_ruangan }})&lt;/td&gt;
+                &lt;/tr&gt;
+            @endforeach
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+
+    &lt;p class="total"&gt;Total SKS: {{ $jadwal-&gt;sum(fn ($item) =&gt; $item-&gt;mataKuliah-&gt;sks ?? 0) }} SKS&lt;/p&gt;
+@endif</code></pre>
+
+<h3>6.9 Inti dokumen KRS <span class="badge badge-new">BARU</span></h3>
+<p class="file">File: <code>resources/views/exports/krs.blade.php</code></p>
+<pre><code class="language-blade">&lt;h2&gt;KARTU RENCANA STUDI (KRS)&lt;/h2&gt;
+
+&lt;table class="identity"&gt;
+    &lt;tr&gt;&lt;td class="label"&gt;Nama&lt;/td&gt;&lt;td&gt;{{ $user-&gt;name }}&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td class="label"&gt;Email&lt;/td&gt;&lt;td&gt;{{ $user-&gt;email }}&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td class="label"&gt;Tahun Akademik&lt;/td&gt;&lt;td&gt;{{ $tahunAkademik }}&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td class="label"&gt;Semester&lt;/td&gt;&lt;td&gt;{{ $semester }}&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;table class="data"&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;No&lt;/th&gt;
+            &lt;th&gt;Kode&lt;/th&gt;
+            &lt;th&gt;Mata Kuliah&lt;/th&gt;
+            &lt;th&gt;SKS&lt;/th&gt;
+            &lt;th&gt;Semester&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        @foreach ($items as $item)
+            &lt;tr&gt;
+                &lt;td&gt;{{ $loop-&gt;iteration }}&lt;/td&gt;
+                &lt;td&gt;{{ $item-&gt;mataKuliah-&gt;kode }}&lt;/td&gt;
+                &lt;td&gt;{{ $item-&gt;mataKuliah-&gt;nama_mata_kuliah }}&lt;/td&gt;
+                &lt;td&gt;{{ $item-&gt;mataKuliah-&gt;sks }}&lt;/td&gt;
+                &lt;td&gt;{{ $item-&gt;mataKuliah-&gt;semester }}&lt;/td&gt;
+            &lt;/tr&gt;
+        @endforeach
+    &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p class="total"&gt;Total SKS: {{ $totalSks }} SKS&lt;/p&gt;</code></pre>
+
+<h3>6.10 Inti feature test <span class="badge badge-new">BARU</span></h3>
+<p class="file">File: <code>tests/Feature/ExportTest.php</code></p>
+<pre><code class="language-php">private User $admin;
+private User $mahasiswaUser;
+private Mahasiswa $mahasiswa;
+
+protected function setUp(): void
+{
+    parent::setUp();
+
+    $menuMahasiswa = Permission::create(['name' =&gt; 'menu-mahasiswa']);
+    $menuJadwal = Permission::create(['name' =&gt; 'menu-jadwal-kuliah']);
+    $menuKrs = Permission::create(['name' =&gt; 'menu-krs']);
+
+    $adminRole = Role::create(['name' =&gt; 'admin', 'guard_name' =&gt; 'web']);
+    $adminRole-&gt;givePermissionTo([$menuMahasiswa, $menuJadwal, $menuKrs]);
+
+    $mahasiswaRole = Role::create(['name' =&gt; 'mahasiswa', 'guard_name' =&gt; 'web']);
+    $mahasiswaRole-&gt;givePermissionTo([$menuMahasiswa, $menuKrs]);
+
+    $this-&gt;admin = User::factory()-&gt;create(['name' =&gt; 'Admin Akademik']);
+    $this-&gt;admin-&gt;assignRole('admin');
+
+    $this-&gt;mahasiswaUser = User::factory()-&gt;create(['name' =&gt; 'Mahasiswa KRS']);
+    $this-&gt;mahasiswaUser-&gt;assignRole('mahasiswa');
+
+    // data contoh: kelas, mahasiswa, mata kuliah, dosen, ruangan, jadwal
+}
+
+public function test_admin_bisa_export_semua_mahasiswa_pdf(): void
+{
+    $response = $this-&gt;actingAs($this-&gt;admin)-&gt;get(route('mahasiswa.export-pdf'));
+
+    $response-&gt;assertOk();
+    $response-&gt;assertDownload('data-mahasiswa.pdf');
+    $response-&gt;assertHeader('content-type', 'application/pdf');
+}
+
+public function test_admin_bisa_mencetak_kartu_mahasiswa(): void
+{
+    $response = $this-&gt;actingAs($this-&gt;admin)-&gt;get(route('mahasiswa.kartu', $this-&gt;mahasiswa));
+
+    $response-&gt;assertOk();
+    $response-&gt;assertDownload('kartu-mahasiswa-20260001.pdf');
+    $response-&gt;assertHeader('content-type', 'application/pdf');
+}
+
+public function test_mahasiswa_biasa_tidak_boleh_export_data_master(): void
+{
+    $this-&gt;actingAs($this-&gt;mahasiswaUser)
+        -&gt;get(route('mahasiswa.export-pdf'))
+        -&gt;assertForbidden();
+}
+
+public function test_cetak_krs_ditolak_jika_belum_ada_data(): void
+{
+    $response = $this-&gt;actingAs($this-&gt;mahasiswaUser)-&gt;get(route('krs.cetak'));
+
+    $response-&gt;assertRedirect();
+    $response-&gt;assertSessionHas('error');
+}</code></pre>
+
+<h2 id="syntax">7. Penjelasan Sintaks</h2>
+<table>
+<thead>
+<tr><th>Sintaks</th><th>Arti sederhana</th><th>Contoh di modul</th></tr>
+</thead>
+<tbody>
+<tr><td><code>composer require "vendor/package:^3.1"</code></td><td>Install package dan kunci versi major 3</td><td><code>maatwebsite/excel:^3.1</code></td></tr>
+<tr><td><code>--dry-run</code></td><td>Hitung dependency tanpa mengubah file</td><td>Cek kompatibilitas sebelum install</td></tr>
+<tr><td><code>composer dump-autoload</code></td><td>Bangun ulang daftar class agar namespace baru dikenali</td><td>Setelah install package</td></tr>
+<tr><td><code>php artisan package:discover</code></td><td>Daftarkan service provider/facade package ke Laravel</td><td>Mendaftarkan <code>Pdf</code> dan <code>Excel</code></td></tr>
+<tr><td><code>Pdf::loadView('view', $data)</code></td><td>Render Blade menjadi PDF</td><td><code>exports.table</code>, <code>exports.krs</code></td></tr>
+<tr><td><code>-&gt;setPaper('a4', 'landscape')</code></td><td>Atur ukuran kertas dan orientasi</td><td>PDF tabel mahasiswa dan jadwal</td></tr>
+<tr><td><code>-&gt;setPaper([0, 0, w, h])</code></td><td>Ukuran kertas khusus dalam satuan point</td><td>Kartu 85,6 &times; 54 mm</td></tr>
+<tr><td><code>-&gt;download('file.pdf')</code></td><td>Kirim file sebagai attachment unduhan</td><td>Semua method export</td></tr>
+<tr><td><code>Excel::download(new Exporter(...), 'file.xlsx')</code></td><td>Buat file Excel lalu kirim sebagai unduhan</td><td>Export mahasiswa dan jadwal</td></tr>
+<tr><td><code>FromArray</code></td><td>Contract: data baris disediakan lewat method <code>array()</code></td><td><code>GenericTableExport</code></td></tr>
+<tr><td><code>WithHeadings</code></td><td>Contract: baris pertama adalah judul kolom</td><td><code>GenericTableExport</code></td></tr>
+<tr><td><code>ShouldAutoSize</code></td><td>Lebar kolom menyesuaikan isi</td><td><code>GenericTableExport</code></td></tr>
+<tr><td><code>WithEvents</code> + <code>AfterSheet</code></td><td>Menjalankan kode setelah sheet selesai dibuat</td><td>Header bold + freeze pane</td></tr>
+<tr><td><code>private readonly array $rows</code></td><td>Constructor promotion + properti tidak bisa diubah</td><td>PHP 8.2 di exporter</td></tr>
+<tr><td><code>::with('kelas')</code></td><td>Eager loading relasi agar tidak query berulang</td><td><code>Mahasiswa::with('kelas')</code></td></tr>
+<tr><td><code>-&gt;map(fn ($item, $index) =&gt; ...)</code></td><td>Ubah setiap item collection menjadi array baris</td><td>Menyiapkan <code>rows</code></td></tr>
+<tr><td><code>?? '-'</code></td><td>Nilai pengganti jika data null</td><td><code>$item-&gt;email ?? '-'</code></td></tr>
+<tr><td><code>Storage::disk('public')-&gt;get($path)</code></td><td>Baca isi file dari disk public</td><td>Mengambil foto mahasiswa</td></tr>
+<tr><td><code>base64_encode($binary)</code></td><td>Ubah data biner menjadi teks base64</td><td>Menanam foto di PDF</td></tr>
+<tr><td><code>now()-&gt;timezone('Asia/Jakarta')</code></td><td>Konversi waktu sebelum diformat</td><td>Label WIB di PDF</td></tr>
+<tr><td><code>Route::middleware(...)-&gt;group(...)</code></td><td>Terapkan middleware ke sekelompok route</td><td><code>permission:menu-*</code>, <code>role:admin</code></td></tr>
+<tr><td><code>Route::get(..., [Controller::class, 'method'])</code></td><td>Hubungkan URL ke method controller</td><td>Tujuh route export</td></tr>
+<tr><td><code>{mahasiswa}</code></td><td>Route model binding: ID di URL otomatis menjadi objek model</td><td><code>mahasiswa/{mahasiswa}/kartu</code></td></tr>
+<tr><td><code>@role('admin')</code></td><td>Blade directive Spatie: tampilkan hanya untuk role admin</td><td>Tombol export di index</td></tr>
+<tr><td><code>assertDownload()</code></td><td>Assert response berupa attachment unduhan</td><td>Test semua export</td></tr>
+<tr><td><code>assertHeader()</code></td><td>Assert header response tertentu</td><td><code>content-type: application/pdf</code></td></tr>
+<tr><td><code>assertForbidden()</code></td><td>Assert response 403</td><td>Mahasiswa export data master</td></tr>
+<tr><td><code>RefreshDatabase</code></td><td>Reset database sebelum setiap test</td><td><code>ExportTest</code></td></tr>
+<tr><td><code>actingAs($user)</code></td><td>Login sebagai user tertentu di test</td><td>Admin dan mahasiswa</td></tr>
+</tbody>
+</table>
+
+<h2 id="alur">8. Alur Kerja</h2>
+
+<h3>8.1 Export tabel (PDF &amp; Excel)</h3>
+<div class="flow">
+Klik tombol Export<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&darr;<br>
+Route <code>mahasiswa.export-pdf</code> / <code>mahasiswa.export-excel</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&darr;<br>
+Controller: <code>Mahasiswa::with('kelas')-&gt;get()</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&darr;<br>
+Siapkan <code>$headings</code> + <code>$rows</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&darr;<br>
+PDF: <code>Pdf::loadView('exports.table')</code> &nbsp;|&nbsp; Excel: <code>new GenericTableExport(...)</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&darr;<br>
+Response download
+</div>
+
+<h3>8.2 Kartu mahasiswa</h3>
+<div class="flow">
+Klik tombol Kartu<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&darr;<br>
+Route model binding <code>{mahasiswa}</code> &rarr; objek Mahasiswa<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&darr;<br>
+<code>load('kelas')</code> &rarr; baca file foto &rarr; <code>base64_encode</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&darr;<br>
+View kartu &rarr; PDF ukuran 85,6 &times; 54 mm &rarr; download
+</div>
+
+<h3>8.3 Cetak KRS</h3>
+<div class="flow">
+Klik Cetak KRS<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&darr;<br>
+Route <code>krs.cetak</code> (permission <code>menu-krs</code>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&darr;<br>
+Query <code>krs</code> milik <code>user_id</code> login + periode aktif<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&darr;<br>
+Kosong? &rarr; redirect + flash error<br>
+Ada? &rarr; view KRS &rarr; PDF A4 portrait &rarr; download
+</div>
+
+<h2 id="uji">9. Cara Uji</h2>
+
+<h3>9.1 Uji manual</h3>
+<table>
+<thead>
+<tr><th>No</th><th>Skenario</th><th>Hasil yang diharapkan</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Login admin, buka <code>/mahasiswa</code>, klik Export PDF</td><td>File <code>data-mahasiswa.pdf</code> terunduh, tabel lengkap</td></tr>
+<tr><td>2</td><td>Klik Export Excel</td><td>File <code>data-mahasiswa.xlsx</code> terunduh, header bold</td></tr>
+<tr><td>3</td><td>Klik Kartu pada salah satu mahasiswa</td><td>PDF kartu satu halaman, foto tampil</td></tr>
+<tr><td>4</td><td>Klik Jadwal pada mahasiswa yang punya kelas</td><td>PDF identitas + jadwal kelas + total SKS</td></tr>
+<tr><td>5</td><td>Buka <code>/jadwal-kuliah</code>, klik Export PDF/Excel</td><td>File jadwal terunduh dan terurut per kelas/hari/jam</td></tr>
+<tr><td>6</td><td>Login mahasiswa, simpan KRS, klik Cetak KRS</td><td>PDF KRS berisi mata kuliah tersimpan dan total SKS</td></tr>
+<tr><td>7</td><td>Klik Cetak KRS sebelum menyimpan</td><td>Kembali ke halaman KRS dengan pesan error</td></tr>
+<tr><td>8</td><td>Login mahasiswa, akses <code>/mahasiswa/export/pdf</code></td><td>HTTP 403</td></tr>
+<tr><td>9</td><td>Logout, akses <code>/krs/cetak</code></td><td>Redirect ke halaman login</td></tr>
+</tbody>
+</table>
+
+<h3>9.2 Hasil test otomatis</h3>
+<table>
+<thead>
+<tr><th>Test</th><th>Yang dibuktikan</th></tr>
+</thead>
+<tbody>
+<tr><td><code>test_admin_bisa_export_semua_mahasiswa_pdf</code></td><td>Response 200, attachment PDF</td></tr>
+<tr><td><code>test_admin_bisa_export_semua_mahasiswa_excel</code></td><td>Response 200, attachment XLSX</td></tr>
+<tr><td><code>test_admin_bisa_mencetak_kartu_mahasiswa</code></td><td>Nama file kartu sesuai NIM</td></tr>
+<tr><td><code>test_admin_bisa_mencetak_mahasiswa_dan_jadwal</code></td><td>PDF laporan per mahasiswa</td></tr>
+<tr><td><code>test_admin_bisa_export_jadwal_kuliah_pdf</code></td><td>PDF jadwal</td></tr>
+<tr><td><code>test_admin_bisa_export_jadwal_kuliah_excel</code></td><td>Excel jadwal</td></tr>
+<tr><td><code>test_mahasiswa_bisa_mencetak_krs_sendiri</code></td><td>KRS milik user bisa dicetak</td></tr>
+<tr><td><code>test_cetak_krs_ditolak_jika_belum_ada_data</code></td><td>Redirect + flash error</td></tr>
+<tr><td><code>test_mahasiswa_biasa_tidak_boleh_export_data_master</code></td><td>HTTP 403</td></tr>
+<tr><td><code>test_tamu_diarahkan_ke_login_saat_mencetak_krs</code></td><td>Redirect ke login</td></tr>
+</tbody>
+</table>
+
+<h3>9.3 Perintah test</h3>
+<pre><code class="language-bash">php artisan test --filter=ExportTest
+php artisan test</code></pre>
+<p>Hasil: <strong>10 test export lulus</strong> dan seluruh suite <strong>28 test lulus</strong>.</p>
+
+<h2 id="file">10. Daftar File Baru &amp; Dimodifikasi</h2>
+
+<h3>10.1 File baru</h3>
+<table>
+<thead>
+<tr><th>File</th><th>Isi</th></tr>
+</thead>
+<tbody>
+<tr><td><code>app/Exports/GenericTableExport.php</code></td><td>Exporter Excel generik (headings + rows)</td></tr>
+<tr><td><code>resources/views/exports/table.blade.php</code></td><td>Template PDF tabel generik</td></tr>
+<tr><td><code>resources/views/exports/kartu-mahasiswa.blade.php</code></td><td>Layout kartu 85,6 &times; 54 mm</td></tr>
+<tr><td><code>resources/views/exports/mahasiswa-jadwal.blade.php</code></td><td>Laporan identitas + jadwal</td></tr>
+<tr><td><code>resources/views/exports/krs.blade.php</code></td><td>Dokumen KRS + tanda tangan</td></tr>
+<tr><td><code>tests/Feature/ExportTest.php</code></td><td>10 feature test export</td></tr>
+</tbody>
+</table>
+
+<h3>10.2 File dimodifikasi</h3>
+<table>
+<thead>
+<tr><th>File</th><th>Perubahan</th></tr>
+</thead>
+<tbody>
+<tr><td><code>composer.json</code></td><td>Menambah <code>barryvdh/laravel-dompdf</code> dan <code>maatwebsite/excel</code></td></tr>
+<tr><td><code>composer.lock</code></td><td>Mengunci versi package dan dependency</td></tr>
+<tr><td><code>app/Http/Controllers/MahasiswaController.php</code></td><td>Method export PDF/Excel, kartu, mahasiswa + jadwal, helper baris &amp; foto</td></tr>
+<tr><td><code>app/Http/Controllers/JadwalKuliahController.php</code></td><td>Method export PDF/Excel, helper query &amp; baris</td></tr>
+<tr><td><code>app/Http/Controllers/KrsController.php</code></td><td>Method <code>cetak()</code> untuk KRS PDF</td></tr>
+<tr><td><code>app/Models/JadwalKuliah.php</code></td><td>Konstanta <code>HARI</code> untuk urutan hari</td></tr>
+<tr><td><code>routes/web.php</code></td><td>Tujuh route export + middleware admin</td></tr>
+<tr><td><code>resources/views/mahasiswa/index.blade.php</code></td><td>Tombol Export PDF/Excel, Kartu, Jadwal</td></tr>
+<tr><td><code>resources/views/jadwal_kuliah/index.blade.php</code></td><td>Tombol Export PDF/Excel</td></tr>
+<tr><td><code>resources/views/krs/index.blade.php</code></td><td>Tombol Cetak KRS (PDF)</td></tr>
+</tbody>
+</table>
+
+<h3>10.3 File yang dihasilkan otomatis</h3>
+<table>
+<thead>
+<tr><th>File</th><th>Keterangan</th></tr>
+</thead>
+<tbody>
+<tr><td><code>bootstrap/cache/packages.php</code></td><td>Cache hasil <code>package:discover</code>, tidak di-commit</td></tr>
+<tr><td><code>vendor/composer/autoload_*.php</code></td><td>Peta autoload hasil <code>dump-autoload</code></td></tr>
+</tbody>
+</table>
+
+<h2 id="masalah">11. Troubleshooting</h2>
+
+<h3>11.1 Class <code>Pdf</code> atau <code>Excel</code> tidak ditemukan</h3>
+<p>Gejalanya: <code>Class "Barryvdh\DomPDF\Facade\Pdf" not found</code>. Penyebabnya autoloader belum memuat
+package baru. Jalankan:</p>
+<pre><code class="language-bash">composer dump-autoload --no-scripts
+php artisan package:discover</code></pre>
+
+<h3>11.2 Composer berhenti karena timeout</h3>
+<p>Kalau unduhan selesai tetapi proses <code>post-autoload-dump</code> terputus, package belum terdaftar.
+Jalankan ulang dua perintah pada 11.1, lalu cek:</p>
+<pre><code class="language-bash">composer show barryvdh/laravel-dompdf
+composer show maatwebsite/excel</code></pre>
+
+<h3>11.3 Kartu mahasiswa menjadi dua halaman</h3>
+<p>Jangan memberi tinggi elemen sama persis dengan tinggi halaman. Dompdf dapat menganggapnya melewati batas.
+Gunakan <code>position: absolute</code> pada kartu dan elemen <code>.frame</code> terpisah seperti pada modul
+ini. Setelah diperbaiki, kartu dipastikan <strong>1 halaman</strong>.</p>
+
+<h3>11.4 Jam di PDF tidak sesuai WIB</h3>
+<p><code>config/app.php</code> memakai <code>timezone =&gt; 'UTC'</code>. Karena itu view mengubah waktu lebih
+dulu:</p>
+<pre><code class="language-blade">@php($dicetak = now()-&gt;timezone('Asia/Jakarta'))
+{{ $dicetak-&gt;format('d/m/Y H:i') }} WIB</code></pre>
+
+<h3>11.5 Tombol export menghasilkan 403</h3>
+<p>Route export data master memakai <code>permission:menu-*</code> + <code>role:admin</code>. Pastikan login
+sebagai admin dan role admin memiliki permission menu terkait. Tombol di view juga dibungkus
+<code>@role('admin')</code>.</p>
+
+<h3>11.6 Foto tidak muncul di kartu</h3>
+<p>Pastikan file ada di disk <code>public</code> dan symlink sudah dibuat:</p>
+<pre><code class="language-bash">php artisan storage:link</code></pre>
+<p>Jika file hilang, kartu tetap tercetak dengan kotak placeholder &ldquo;FOTO&rdquo;.</p>
+
+<h3>11.7 NIM berubah menjadi angka di Excel</h3>
+<p>Excel dapat menganggap NIM yang seluruhnya angka sebagai number. Untuk NIM dengan nol di depan, tambahkan
+<em>value binder</em> khusus atau format kolom sebagai text. Untuk data saat ini (tanpa nol di depan) hasilnya
+sudah benar.</p>
+
+<h2 id="ringkasan">12. Ringkasan Perintah</h2>
+<table>
+<thead>
+<tr><th>No</th><th>Perintah</th><th>Fungsi</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><code>composer require "barryvdh/laravel-dompdf:^3.1" "maatwebsite/excel:^3.1" --dry-run --no-interaction</code></td><td>Simulasi dependency</td></tr>
+<tr><td>2</td><td><code>composer require "barryvdh/laravel-dompdf:^3.1" "maatwebsite/excel:^3.1" --no-interaction</code></td><td>Install package</td></tr>
+<tr><td>3</td><td><code>composer dump-autoload --no-scripts --no-interaction</code></td><td>Regenerasi autoloader</td></tr>
+<tr><td>4</td><td><code>php artisan package:discover --ansi</code></td><td>Registrasi provider &amp; facade</td></tr>
+<tr><td>5</td><td><code>php artisan route:list --path=mahasiswa</code></td><td>Verifikasi route mahasiswa</td></tr>
+<tr><td>6</td><td><code>php artisan route:list --path=jadwal-kuliah</code></td><td>Verifikasi route jadwal</td></tr>
+<tr><td>7</td><td><code>php artisan route:list --path=krs</code></td><td>Verifikasi route KRS</td></tr>
+<tr><td>8</td><td><code>php artisan test --filter=ExportTest</code></td><td>Test export</td></tr>
+<tr><td>9</td><td><code>php artisan test</code></td><td>Test regresi seluruh fitur</td></tr>
+<tr><td>10</td><td><code>vendor\bin\pint app\Exports\GenericTableExport.php app\Http\Controllers\MahasiswaController.php app\Http\Controllers\JadwalKuliahController.php app\Http\Controllers\KrsController.php app\Models\JadwalKuliah.php tests\Feature\ExportTest.php</code></td><td>Rapikan gaya kode</td></tr>
+</tbody>
+</table>
+<div class="note">
+Tidak ada perintah <code>php artisan migrate</code>, <code>db:seed</code>, atau <code>make:*</code> pada modul
+ini karena tidak ada perubahan database dan file dibuat langsung.
+</div>
+
+<h2 id="latihan">13. Soal Latihan</h2>
+<ol>
+<li>Tambahkan export PDF dan Excel untuk data <strong>dosen</strong> memakai pola yang sama. Berapa file baru
+yang benar-benar dibutuhkan?</li>
+<li>Tambahkan filter <code>?kelas_id=</code> pada export mahasiswa. Bagaimana cara agar PDF dan Excel memakai
+filter yang sama?</li>
+<li>Buat tombol <strong>Cetak Kartu</strong> di halaman detail mahasiswa, bukan hanya di index.</li>
+<li>Ubah ukuran kartu menjadi 90 &times; 60 mm. Bagian CSS dan <code>setPaper</code> mana yang harus diubah?</li>
+<li>Tambahkan kolom <strong>foto</strong> di Excel berupa URL, bukan gambar. Apakah perlu mengubah
+<code>GenericTableExport</code>?</li>
+<li>Tambahkan test yang memastikan tamu tidak bisa mengakses <code>mahasiswa.export-excel</code>.</li>
+<li>Kenapa export KRS tidak boleh memakai <code>role:admin</code>? Jelaskan berdasarkan pemilik data.</li>
+</ol>
+
+<h2 id="referensi">14. Referensi</h2>
+<ul>
+<li>Laravel Excel Documentation: <a href="https://docs.laravel-excel.com/">https://docs.laravel-excel.com/</a></li>
+<li>barryvdh/laravel-dompdf: <a href="https://github.com/barryvdh/laravel-dompdf">https://github.com/barryvdh/laravel-dompdf</a></li>
+<li>Dompdf: <a href="https://github.com/dompdf/dompdf">https://github.com/dompdf/dompdf</a></li>
+<li>Laravel File Downloads: <a href="https://laravel.com/docs/12.x/responses#file-downloads">https://laravel.com/docs/12.x/responses#file-downloads</a></li>
+<li>Laravel Blade: <a href="https://laravel.com/docs/12.x/blade">https://laravel.com/docs/12.x/blade</a></li>
+<li>Laravel HTTP Tests: <a href="https://laravel.com/docs/12.x/http-tests">https://laravel.com/docs/12.x/http-tests</a></li>
+<li>Spatie Laravel Permission: <a href="https://spatie.be/docs/laravel-permission">https://spatie.be/docs/laravel-permission</a></li>
+</ul>
+
+<footer>
+Modul Export PDF &amp; Excel &middot; Laravel 12 &middot; dibuat untuk project <code>belajar-laravel</code>.
+</footer>
+</div>
+
+<script>
+  (function () {
+    const isCode = (target) => target instanceof Element && target.closest('pre, code');
+
+    ['copy', 'cut', 'dragstart', 'selectstart'].forEach((type) => {
+      document.addEventListener(type, (event) => {
+        if (isCode(event.target)) {
+          event.preventDefault();
+        }
+      });
+    });
+
+    document.addEventListener('contextmenu', (event) => {
+      event.preventDefault();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && ['c', 'x', 'a'].includes(event.key.toLowerCase())) {
+        const selection = window.getSelection();
+        const node = selection && selection.anchorNode;
+        const element = node && (node.nodeType === 3 ? node.parentElement : node);
+
+        if (element && element.closest && element.closest('pre, code')) {
+          event.preventDefault();
+        }
+      }
+    });
+  })();
+</script>
+</body>
+</html>

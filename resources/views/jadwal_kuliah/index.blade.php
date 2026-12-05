@@ -23,6 +23,8 @@
     @role('admin')
         <p>
             <a href="{{ route('jadwal-kuliah.create') }}" class="btn">Tambah Jadwal</a>
+            <a href="{{ route('jadwal-kuliah.export-pdf') }}" class="btn">Export PDF</a>
+            <a href="{{ route('jadwal-kuliah.export-excel') }}" class="btn">Export Excel</a>
         </p>
     @endrole
 

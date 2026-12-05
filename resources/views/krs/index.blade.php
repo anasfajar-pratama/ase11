@@ -238,6 +238,10 @@
                 {{ $tersimpan->sum(fn ($krs) => $krs->mataKuliah->sks) }} SKS
             </span>
         </p>
+
+        <p class="actions">
+            <a href="{{ route('krs.cetak') }}" class="btn">Cetak KRS (PDF)</a>
+        </p>
     @endif
 </body>
 </html>

@@ -10,6 +10,8 @@ class JadwalKuliah extends Model
 {
     use HasFactory;
 
+    public const HARI = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
     protected $table = 'jadwal_kuliah';
 
     protected $fillable = [
